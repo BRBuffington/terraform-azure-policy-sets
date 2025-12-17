@@ -1,0 +1,388 @@
+{
+    "properties": {
+        "displayName": "GPN_Enable SQL Server Auditing To Log Analytics Workspace",
+        "policyType": "Custom",
+        "mode": "Indexed",
+        "description": "Enables SQL Server Auditing and configure the master DB logs to send to the Log Analytics Workspace",
+        "metadata": {
+            "version": "1.0.0"
+        },
+        "parameters": {
+            "effect": {
+                "type": "String",
+                "metadata": {
+                    "displayName": "Effect",
+                    "description": "Enable or disable the execution of the policy"
+                },
+                "allowedValues": [
+                    "Audit",
+                    "AuditIfNotExists",
+                    "DeployIfNotExists",
+                    "Disabled"
+                ],
+                "defaultValue": "Audit"
+            },
+            "logAnalytics": {
+                "type": "String",
+                "metadata": {
+                    "displayName": "Log Analytics Workspace",
+                    "description": "Log Analytics Workspace",
+                    "strongType": "omsWorkspace",
+                    "assignPermissions": true
+                },
+                "defaultValue": "/subscriptions/d952b48a-3183-48cf-8a23-8c6f7f5a302f/resourcegroups/rg-mgmt-prd-eus02/providers/microsoft.operationalinsights/workspaces/law-default-eus02"
+            },
+            "diagnosticSettingName": {
+                "type": "String",
+                "metadata": {
+                    "displayName": "Diagnostic Setting Name",
+                    "description": "Diagnostic Setting Name"
+                },
+                "defaultValue": "SetByPolicy-GPNEnableSQLServerAuditingToLogAnalyticsWorkspace"
+            },
+            "listOfActionGroups": {
+                "type": "Array",
+                "metadata": {
+                    "displayName": "Action Groups",
+                    "description": "List of action groups to capture"
+                },
+                "defaultValue": [
+                    "SUCCESSFUL_DATABASE_AUTHENTICATION_GROUP",
+                    "FAILED_DATABASE_AUTHENTICATION_GROUP"
+                ]
+            }
+        },
+        "policyRule": {
+            "if": {
+                "field": "type",
+                "equals": "Microsoft.Sql/servers"
+            },
+            "then": {
+                "effect": "[parameters('effect')]",
+                "details": {
+                    "type": "Microsoft.Sql/servers/auditingSettings",
+                    "roleDefinitionIds": [
+                        "/providers/Microsoft.Authorization/roleDefinitions/056cd41c-7e88-42e1-933e-88ba6a50c9c3",
+                        "/providers/microsoft.authorization/roleDefinitions/92aaf0da-9dab-42b6-94a3-d43ce8d16293"
+                    ],
+                    "evaluationDelay": "AfterProvisioningSuccess",
+                    "existenceCondition": {
+                        "allOf": [
+                            {
+                                "field": "Microsoft.Sql/servers/auditingSettings/state",
+                                "equals": "Enabled"
+                            },
+                            {
+                                "field": "Microsoft.Sql/servers/auditingSettings/isAzureMonitorTargetEnabled",
+                                "equals": "true"
+                            },
+                            {
+                                "field": "Microsoft.Sql/servers/auditingSettings/auditActionsAndGroups[*]",
+                                "in": "[parameters('listOfActionGroups')]"
+                            },
+                            {
+                                "count": {
+                                    "field": "Microsoft.Insights/diagnosticSettings/logs[*]",
+                                    "where": {
+                                        "anyOf": [
+                                            {
+                                                "allOf": [
+                                                    {
+                                                        "field": "Microsoft.Insights/diagnosticSettings/logs[*].category",
+                                                        "equals": "SQLInsights"
+                                                    },
+                                                    {
+                                                        "field": "Microsoft.Insights/diagnosticSettings/logs[*].enabled",
+                                                        "equals": "True"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "allOf": [
+                                                    {
+                                                        "field": "Microsoft.Insights/diagnosticSettings/logs[*].category",
+                                                        "equals": "AutomaticTuning"
+                                                    },
+                                                    {
+                                                        "field": "Microsoft.Insights/diagnosticSettings/logs[*].enabled",
+                                                        "equals": "True"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "allOf": [
+                                                    {
+                                                        "field": "Microsoft.Insights/diagnosticSettings/logs[*].category",
+                                                        "equals": "QueryStoreRuntimeStatistics"
+                                                    },
+                                                    {
+                                                        "field": "Microsoft.Insights/diagnosticSettings/logs[*].enabled",
+                                                        "equals": "True"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "allOf": [
+                                                    {
+                                                        "field": "Microsoft.Insights/diagnosticSettings/logs[*].category",
+                                                        "equals": "QueryStoreWaitStatistics"
+                                                    },
+                                                    {
+                                                        "field": "Microsoft.Insights/diagnosticSettings/logs[*].enabled",
+                                                        "equals": "True"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "allOf": [
+                                                    {
+                                                        "field": "Microsoft.Insights/diagnosticSettings/logs[*].category",
+                                                        "equals": "Errors"
+                                                    },
+                                                    {
+                                                        "field": "Microsoft.Insights/diagnosticSettings/logs[*].enabled",
+                                                        "equals": "True"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "allOf": [
+                                                    {
+                                                        "field": "Microsoft.Insights/diagnosticSettings/logs[*].category",
+                                                        "equals": "DatabaseWaitStatistics"
+                                                    },
+                                                    {
+                                                        "field": "Microsoft.Insights/diagnosticSettings/logs[*].enabled",
+                                                        "equals": "True"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "allOf": [
+                                                    {
+                                                        "field": "Microsoft.Insights/diagnosticSettings/logs[*].category",
+                                                        "equals": "Timeouts"
+                                                    },
+                                                    {
+                                                        "field": "Microsoft.Insights/diagnosticSettings/logs[*].enabled",
+                                                        "equals": "True"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "allOf": [
+                                                    {
+                                                        "field": "Microsoft.Insights/diagnosticSettings/logs[*].category",
+                                                        "equals": "Blocks"
+                                                    },
+                                                    {
+                                                        "field": "Microsoft.Insights/diagnosticSettings/logs[*].enabled",
+                                                        "equals": "True"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "allOf": [
+                                                    {
+                                                        "field": "Microsoft.Insights/diagnosticSettings/logs[*].category",
+                                                        "equals": "Deadlocks"
+                                                    },
+                                                    {
+                                                        "field": "Microsoft.Insights/diagnosticSettings/logs[*].enabled",
+                                                        "equals": "True"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "allOf": [
+                                                    {
+                                                        "field": "Microsoft.Insights/diagnosticSettings/logs[*].category",
+                                                        "equals": "SQLSecurityAuditEvents"
+                                                    },
+                                                    {
+                                                        "field": "Microsoft.Insights/diagnosticSettings/logs[*].enabled",
+                                                        "equals": "True"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                },
+                                "equals": 10
+                            },
+                            {
+                                "count": {
+                                    "field": "Microsoft.Insights/diagnosticSettings/metrics[*]",
+                                    "where": {
+                                        "anyOf": [
+                                            {
+                                                "allOf": [
+                                                    {
+                                                        "field": "Microsoft.Insights/diagnosticSettings/metrics[*].category",
+                                                        "equals": "Basic"
+                                                    },
+                                                    {
+                                                        "field": "Microsoft.Insights/diagnosticSettings/metrics[*].enabled",
+                                                        "equals": "True"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "allOf": [
+                                                    {
+                                                        "field": "Microsoft.Insights/diagnosticSettings/metrics[*].category",
+                                                        "equals": "InstanceAndAppAdvanced"
+                                                    },
+                                                    {
+                                                        "field": "Microsoft.Insights/diagnosticSettings/metrics[*].enabled",
+                                                        "equals": "True"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "allOf": [
+                                                    {
+                                                        "field": "Microsoft.Insights/diagnosticSettings/metrics[*].category",
+                                                        "equals": "WorkloadManagement"
+                                                    },
+                                                    {
+                                                        "field": "Microsoft.Insights/diagnosticSettings/metrics[*].enabled",
+                                                        "equals": "True"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                },
+                                "equals": 3
+                            }
+                        ]
+                    },
+                    "deployment": {
+                        "properties": {
+                            "mode": "incremental",
+                            "template": {
+                                "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+                                "contentVersion": "1.0.0.0",
+                                "parameters": {
+                                    "resourceName": {
+                                        "type": "string"
+                                    },
+                                    "listOfActionGroups": {
+                                        "type": "array"
+                                    },
+                                    "diagnosticSettingName": {
+                                        "type": "string"
+                                    },
+                                    "logAnalytics": {
+                                        "type": "string"
+                                    }
+                                },
+                                "variables": {},
+                                "resources": [
+                                    {
+                                        "type": "Microsoft.Sql/servers/auditingSettings",
+                                        "name": "[concat(parameters('resourceName'), '/Default')]",
+                                        "apiVersion": "2022-11-01-preview",
+                                        "properties": {
+                                            "auditActionsAndGroups": "[parameters('listOfActionGroups')]",
+                                            "isAzureMonitorTargetEnabled": true,
+                                            "state": "Enabled"
+                                        }
+                                    },
+                                    {
+                                        "type": "microsoft.sql/servers/databases/providers/diagnosticSettings",
+                                        "apiVersion": "2021-05-01-preview",
+                                        "name": "[concat(parameters('resourceName'), '/master/', 'Microsoft.Insights/', parameters('diagnosticSettingName'))]",
+                                        "dependsOn": [
+                                            "[resourceId('Microsoft.Sql/servers/auditingSettings', parameters('resourceName'), 'Default')]"
+                                        ],
+                                        "properties": {
+                                            "workspaceId": "[parameters('logAnalytics')]",
+                                            "logs": [
+                                                {
+                                                    "category": "SQLInsights",
+                                                    "enabled": "True"
+                                                },
+                                                {
+                                                    "category": "AutomaticTuning",
+                                                    "enabled": "True"
+                                                },
+                                                {
+                                                    "category": "QueryStoreRuntimeStatistics",
+                                                    "enabled": "True"
+                                                },
+                                                {
+                                                    "category": "QueryStoreWaitStatistics",
+                                                    "enabled": "True"
+                                                },
+                                                {
+                                                    "category": "Errors",
+                                                    "enabled": "True"
+                                                },
+                                                {
+                                                    "category": "DatabaseWaitStatistics",
+                                                    "enabled": "True"
+                                                },
+                                                {
+                                                    "category": "Timeouts",
+                                                    "enabled": "True"
+                                                },
+                                                {
+                                                    "category": "Blocks",
+                                                    "enabled": "True"
+                                                },
+                                                {
+                                                    "category": "Deadlocks",
+                                                    "enabled": "True"
+                                                },
+                                                {
+                                                    "category": "SQLSecurityAuditEvents",
+                                                    "enabled": "True"
+                                                }
+                                            ],
+                                            "metrics": [
+                                                {
+                                                    "category": "Basic",
+                                                    "enabled": "True"
+                                                },
+                                                {
+                                                    "category": "InstanceAndAppAdvanced",
+                                                    "enabled": "True"
+                                                },
+                                                {
+                                                    "category": "WorkloadManagement",
+                                                    "enabled": "True"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "outputs": {
+                                    "policy": {
+                                        "type": "string",
+                                        "value": "[concat('Diagnostic setting ', parameters('diagnosticSettingName'), ' for master DB on ', parameters('resourceName'), ' to Log Analytics ', parameters('logAnalytics'), ' configured')]"
+                                    }
+                                }
+                            },
+                            "parameters": {
+                                "resourceName": {
+                                    "value": "[field('fullName')]"
+                                },
+                                "listOfActionGroups": {
+                                    "value": "[parameters('listOfActionGroups')]"
+                                },
+                                "diagnosticSettingName": {
+                                    "value": "[parameters('diagnosticSettingName')]"
+                                },
+                                "logAnalytics": {
+                                    "value": "[parameters('logAnalytics')]"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

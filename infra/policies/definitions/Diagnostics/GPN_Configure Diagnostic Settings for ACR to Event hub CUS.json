@@ -1,0 +1,185 @@
+{
+    "properties": {
+      "policyType": "Custom",
+      "mode": "Indexed",
+      "displayName": "GPN_Configure Diagnostic Settings for ACR to Event Hub CUS",
+      "description": "Deploys the diagnostic settings for Container Registry to stream resource logs to a Event Hub Central US when any ACR which is missing this diagnostic settings is created or updated. The Policy will set the diagnostic with all logs only enabled.",
+      "metadata": {
+        "version": "1.1.0",
+        "category": "Monitoring",
+        "source": "https://github.com/Azure/Enterprise-Scale/",
+        "alzCloudEnvironments": [
+          "AzureCloud"
+        ]
+      },
+      "parameters": {
+          "eventHubName": {
+            "type": "String",
+            "metadata": {
+              "displayName": "EventHub Name",
+              "description": "The event hub for Azure Diagnostics"
+            },
+            "allowedValues": [
+              "evh-splunkint-prd-cus"
+            ],
+            "defaultValue": "evh-splunkint-prd-cus"
+          },
+         "eventHubRuleID": {
+            "type": "String",
+            "metadata": {
+              "displayName": "EventHubRuleID",
+              "description": "The event hub RuleID for Azure Diagnostics",
+              "strongType": "Microsoft.EventHub/Namespaces/AuthorizationRules",
+              "assignPermissions": true
+            },
+            "defaultValue": "/subscriptions/d952b48a-3183-48cf-8a23-8c6f7f5a302f/resourceGroups/rg-evhns-prd-cus/providers/Microsoft.EventHub/namespaces/evhns-splunkint-prd-cus/authorizationrules/RootManageSharedAccessKey"
+          },
+        "effect": {
+          "type": "String",
+          "defaultValue": "Audit",
+          "allowedValues": [
+            "Audit",
+            "AuditIfNotExists",
+            "DeployIfNotExists",
+            "Disabled"
+          ],
+          "metadata": {
+            "displayName": "Effect",
+            "description": "Enable or disable the execution of the policy"
+          }
+        },
+        "diagnosticsSettingNameToUse": {
+          "type": "String",
+          "defaultValue": "SetByPolicy-GPN_Configure Diagnostic Settings for ACR to Log Event Hub",
+          "metadata": {
+            "displayName": "Setting name",
+            "description": "Name of the diagnostic settings."
+          }
+        },
+        "logsEnabled": {
+          "type": "String",
+          "defaultValue": "True",
+          "allowedValues": [
+            "True",
+            "False"
+          ],
+          "metadata": {
+            "displayName": "Enable logs",
+            "description": "Whether to enable logs stream to the Log Analytics workspace - True or False"
+          }
+        }
+      },
+      "policyRule": {
+        "if": {
+          "allOf": [
+              {
+                "field": "type",
+                "equals": "Microsoft.ContainerRegistry/registries"
+              },
+              {
+                "field": "location",
+                "equals": "centralus"
+              }
+            ]  
+        },
+        "then": {
+          "effect": "[parameters('effect')]",
+          "details": {
+            "type": "Microsoft.Insights/diagnosticSettings",
+            "name": "[parameters('diagnosticsSettingNameToUse')]",
+            "evaluationDelay": "AfterProvisioningSuccess",
+            "existenceCondition": {
+              "allOf": [
+                {
+                  "field": "Microsoft.Insights/diagnosticSettings/logs.enabled",
+                  "equals": "true"
+                },
+                {
+                    "field": "Microsoft.Insights/diagnosticSettings/eventHubName",
+                    "equals": "[parameters('eventHubName')]"
+                }
+              ]
+            },
+            "roleDefinitionIds": [
+              "/providers/microsoft.authorization/roleDefinitions/92aaf0da-9dab-42b6-94a3-d43ce8d16293"
+            ],
+            "deployment": {
+              "properties": {
+                "mode": "Incremental",
+                "template": {
+                  "$schema": "http://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+                  "contentVersion": "1.0.0.0",
+                  "parameters": {
+                    "resourceName": {
+                      "type": "String"
+                    },
+                    "eventHubName": {
+                      "type": "String"
+                    },
+                    "location": {
+                      "type": "String"
+                    },
+                    "diagnosticsSettingNameToUse": {
+                      "type": "String"
+                    },
+                    "eventHubRuleID": {
+                      "type": "String"
+                    },
+                    "logsEnabled": {
+                      "type": "String"
+                    }
+                  },
+                  "variables": {},
+                  "resources": [
+                    {
+                      "type": "Microsoft.ContainerRegistry/registries/providers/diagnosticSettings",
+                      "apiVersion": "2017-05-01-preview",
+                      "name": "[concat(parameters('resourceName'), '/', 'Microsoft.Insights/', parameters('diagnosticsSettingNameToUse'))]",
+                      "location": "[parameters('location')]",
+                      "dependsOn": [],
+                      "properties": {
+                        "eventHubName": "[parameters('eventHubName')]",
+                        "eventHubAuthorizationRuleId": "[parameters('eventHubRuleId')]",
+                        "metrics": [],
+                        "logs": [
+                          {
+                            "category": "ContainerRegistryLoginEvents",
+                            "enabled": "[parameters('logsEnabled')]"
+                          },
+                          {
+                            "category": "ContainerRegistryRepositoryEvents",
+                            "enabled": "[parameters('logsEnabled')]"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "outputs": {}
+                },
+                "parameters": {
+                  "eventHubName": {
+                    "value": "[parameters('eventHubName')]"
+                  },
+                  "location": {
+                    "value": "[field('location')]"
+                  },
+                  "resourceName": {
+                    "value": "[field('name')]"
+                  },
+                  "diagnosticsSettingNameToUse": {
+                    "value": "[parameters('diagnosticsSettingNameToUse')]"
+                  },
+                  "eventHubRuleID": {
+                    "value": "[parameters('eventHubRuleID')]"
+                  },
+                  "logsEnabled": {
+                    "value": "[parameters('logsEnabled')]"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }

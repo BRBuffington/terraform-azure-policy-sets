@@ -1,0 +1,56 @@
+{
+  "properties": {
+    "displayName": "GPN_Require a tag and its value on resources",
+    "policyType": "Custom",
+    "mode": "Indexed",
+    "description": "Enforces a required tag and its value. Does not apply to resource groups.",
+    "metadata": {
+      "version": "1.0.0"
+    },
+    "parameters": {
+      "effect": {
+        "type": "String",
+        "metadata": {
+          "displayName": "Effect",
+          "description": "Enable or disable the execution of the policy"
+        },
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "tagName": {
+        "type": "String",
+        "metadata": {
+          "displayName": "Tag Name",
+          "description": "Name of the tag"
+        }
+      },
+      "listofAllowedTagValues": {
+        "type": "Array",
+        "metadata": {
+          "displayName": "Tag Values",
+          "description": "List of allowed tag values"
+        }
+      }
+    },
+    "policyRule": {
+      "if": {
+        "count": {
+          "value": "[parameters('listofAllowedTagValues')]",
+          "where": {
+              "field": "[concat('tags[', parameters('tagName'), ']')]",
+              "like": "[current()]"
+          }
+        },
+        "lessOrEquals": 0
+      },
+      "then": {
+        "effect": "[parameters('effect')]"
+      }
+    }
+  }
+}
+

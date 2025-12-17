@@ -1,0 +1,286 @@
+display_name: GPS_MG_GuggenheimPartners
+description: The policy initiative (set) for the GuggenheimPartners Management Group
+enabled: true
+
+version: 1.0.0
+
+flags:
+    add_log_analytics_contributor: true # This will add Log Analytics Contributor to the default LAW for the UAMI, required by policies that points to the LAW
+
+assignments:
+    GPA_MG_GuggenheimPartners:
+        enabled: true
+        scope_id: /providers/Microsoft.Management/managementGroups/d5d0ef4c-8c87-491e-b1ae-1fdd58c4f3e2
+        description: Policy assignment for GuggenheimPartners MG
+        # exemptions:
+        #     gpe_mg_sandbox:
+        #         enabled: false
+        #         scope_id: /subscriptions/3fe99366-8acb-4706-bc93-f7fab6d3e1f2/resourceGroups/rg-policytesting-sb
+        #         category: Waiver
+        #         description: Exclude specific policy definitions on Sandbox management group
+        #         policy_definition_reference_ids:
+        #             - sql_enable_server_auditing_to_law
+        #             - diagnostics_sql_databases_to_law
+        exclusion_ids:
+              - /subscriptions/3422f076-0e77-430e-963c-3fc7365e2323  #Sandbox External Security subscription
+        #     - scope/2
+        # overrides:
+        #   - effect: Disabled
+        #     selectors:
+        #     - in:
+        #         - tags_require_businessowner
+        #         - tags_require_businessowner_rg
+
+variables:
+    # -----------------------------------------------------
+    # Tags
+    # -----------------------------------------------------
+    tags_allowed_values:
+        businessowners: &tags_allowed_values_businessowners
+            - Guggenheim Securities
+            - Guggenheim Investments
+            - Shared Services - IT
+            - ACG
+            - Institutional Finance
+            - Shared - Firmwide
+        environmenttype: &tags_allowed_values_environmenttype
+            - sb*
+            - tst*
+            - si*
+            - dev*
+            - qa*
+            - uat*
+            - prd*
+            - dr*
+            - mixed
+        lifecycle: &tags_allowed_values_lifecycle
+            - Project
+            - Runmode
+            - Leaning
+        product: &tags_allowed_values_product
+            - Master Data Management System
+            - Master Data Management Reporting
+            - Websites
+            - Risk / Liquidity / EDM
+            - Cloud Development
+            - Cloud Pipeline
+            - Central Compliance
+            - Azure AD Infrastructure
+            - TV India
+            - Shared Infrastructure
+            - Cloud Security - Operations
+            - Cloud Security - Engineering
+            - Cloud Learning
+            - Deal Cloud
+            - Azure Notification Helper
+            - Claims API
+
+policies:
+    # -----------------------------------------------------
+    # Tags
+    # -----------------------------------------------------
+    tags_require_businessowner:
+        # Requested By: IT Finance
+        # Author: Heinz Ramos <heinz.ramos@guggenheimpartners.com>
+        # Added on: 07/05/2023
+        enabled: true
+
+        json_file: "Tags/GPN_Require a tag and its value on resources.json"
+        non_compliance_message: "BusinessOwner tag and approved values must be set"
+
+        parameter_values:
+            common:
+                tagName: BusinessOwner
+                listofAllowedTagValues: *tags_allowed_values_businessowners
+            prd:
+                effect: Audit
+            tst:
+                effect: Audit
+
+    tags_require_businessowner_rg:
+        # Requested By: IT Finance
+        # Author: Heinz Ramos <heinz.ramos@guggenheimpartners.com>
+        # Added on: 07/05/2023
+        enabled: true
+        json_file: "Tags/GPN_Require a tag and its value on resource groups.json"
+        non_compliance_message: "BusinessOwner tag and approved values must be set"
+
+        parameter_values:
+            common:
+                tagName: BusinessOwner
+                listofAllowedTagValues: *tags_allowed_values_businessowners
+            prd:
+                effect: Audit
+            tst:
+                effect: Audit
+
+    tags_require_lifecycle:
+        # Requested By: IT Finance / IT Cloud Engineering
+        # Author: Heinz Ramos <heinz.ramos@guggenheimpartners.com>
+        # Added on: 07/05/2023
+        enabled: true
+        json_file: "Tags/GPN_Require a tag and its value on resources.json"
+        non_compliance_message: "Lifecycle tag and approved values must be set"
+
+        parameter_values:
+            common:
+                tagName: Lifecycle
+                listofAllowedTagValues: *tags_allowed_values_lifecycle
+
+            prd:
+                effect: Audit
+            tst:
+                effect: Audit
+
+    tags_require_lifecycle_rg:
+        # Requested By: IT Finance / IT Cloud Engineering
+        # Author: Heinz Ramos <heinz.ramos@guggenheimpartners.com>
+        # Added on: 07/05/2023
+        enabled: true
+        json_file: "Tags/GPN_Require a tag and its value on resource groups.json"
+        non_compliance_message: "Lifecycle tag and approved values must be set"
+
+        parameter_values:
+            common:
+                tagName: Lifecycle
+                listofAllowedTagValues: *tags_allowed_values_lifecycle
+            prd:
+                effect: Audit
+            tst:
+                effect: Audit
+
+    tags_require_product:
+        # Requested By: IT Finance
+        # Author: Heinz Ramos <heinz.ramos@guggenheimpartners.com>
+        # Added on: 07/05/2023
+        enabled: true
+        json_file: "Tags/GPN_Require a tag and its value on resources.json"
+        non_compliance_message: "Product tag and approved values must be set"
+
+        parameter_values:
+            common:
+                tagName: Product
+                listofAllowedTagValues: *tags_allowed_values_product
+
+            prd:
+                effect: Audit
+            tst:
+                effect: Audit
+
+    tags_require_product_rg:
+        # Requested By: IT Finance
+        # Author: Heinz Ramos <heinz.ramos@guggenheimpartners.com>
+        # Added on: 07/05/2023
+        enabled: true
+        json_file: "Tags/GPN_Require a tag and its value on resource groups.json"
+        non_compliance_message: "Product tag and approved values must be set"
+
+        parameter_values:
+            common:
+                tagName: Product
+                listofAllowedTagValues: *tags_allowed_values_product
+            prd:
+                effect: Audit
+            tst:
+                effect: Audit
+
+    tags_require_environmenttype:
+        # Requested By: IT Cloud Engineering
+        # Author: Heinz Ramos <heinz.ramos@guggenheimpartners.com>
+        # Added on: 07/05/2023
+        enabled: true
+        json_file: "Tags/GPN_Require a tag and its value on resources.json"
+        non_compliance_message: "EnvironmentType tag and approved values must be set"
+
+        parameter_values:
+            common:
+                tagName: EnvironmentType
+                listofAllowedTagValues: *tags_allowed_values_environmenttype
+            prd:
+                effect: Audit
+            tst:
+                effect: Audit
+
+    tags_require_environmenttype_rg:
+        # Requested By: IT Cloud Engineering
+        # Author: Heinz Ramos <heinz.ramos@guggenheimpartners.com>
+        # Added on: 07/05/2023
+        enabled: true
+        json_file: "Tags/GPN_Require a tag and its value on resource groups.json"
+        non_compliance_message: "EnvironmentType tag and approved values must be set"
+
+        parameter_values:
+            common:
+                tagName: EnvironmentType
+                listofAllowedTagValues: *tags_allowed_values_environmenttype
+            prd:
+                effect: Audit
+            tst:
+                effect: Audit
+    # -----------------------------------------------------
+    # Azure Key Vault Diagnostic Settings
+    # -----------------------------------------------------
+    diagnostics_azure_key_vaults_to_law:
+        # Requested By: IT Architecture
+        # Author: David Sloyer <david.sloyer@guggenheimpartners.com>
+        # Added on: 11/24/2023
+        enabled: true
+
+        json_file: "Diagnostics/GPN_Configure Diagnostic Settings for AKV to Log Analytics Workspace.json"
+        non_compliance_message: "Azure Key Vaults must have diagnostic settings configured to the Log analytics workspace"
+
+        parameter_values:
+            prd:
+                effect: DeployIfNotExists
+            tst:
+                effect: AuditIfNotExists
+
+    # -----------------------------------------------------
+    # Azure VM Vulnerability Assessment Deployment
+    # -----------------------------------------------------
+    enforce_vulnerability_assessment_extension_on_azure_virtual_machine:
+        # Requested By: Security team
+        # Author: Yemi Olakunori <yemi.olakunori@guggenheimpartners.com>
+        # Added on: 01/25/2024
+        enabled: true
+
+        json_file: "Security_Center/GPN_Configure Azure Microsoft Defender Vulnerability Assessment on Azure Virtual Machines.json"
+        non_compliance_message: "All Azure VM must have Microsoft Defender Vulnerability Assessment tool installed"
+
+        parameter_values:
+            prd:
+                effect: DeployIfNotExists
+            tst:
+                effect: AuditIfNotExists
+    # -----------------------------------------------------
+    # Monitoring Settings
+    # -----------------------------------------------------
+    configure_windowsserver_ama_with_systemassigned:
+        # Requested By: IT Cloud Engineering
+        # Author: David Sloyer <david.sloyer@guggenheimpartners.com>
+        # Added on: 08/13/2024
+        enabled: true
+
+        json_file: "Monitoring/GPN_Configure Windows virtual machines to run Azure Monitor Agent using system-assigned managed identity.json"
+        non_compliance_message: "Windows Server Azure VMs must have Azure Monitoring Agent configured to use System Assigned Managed Identity"
+
+        parameter_values:
+            prd:
+                effect: DeployIfNotExists
+            tst:
+                effect: AuditIfNotExists
+    
+    configure_linuxserver_ama_with_systemassigned:
+        # Requested By: IT Cloud Engineering
+        # Author: David Sloyer <david.sloyer@guggenheimpartners.com>
+        # Added on: 08/13/2024
+        enabled: true
+
+        json_file: "Monitoring/GPN_Configure Linux virtual machines to run Azure Monitor Agent using system-assigned managed identity.json"
+        non_compliance_message: "Linux Server Azure VMs must have Azure Monitoring Agent configured to use System Assigned Managed Identity"
+
+        parameter_values:
+            prd:
+                effect: DeployIfNotExists
+            tst:
+                effect: AuditIfNotExists

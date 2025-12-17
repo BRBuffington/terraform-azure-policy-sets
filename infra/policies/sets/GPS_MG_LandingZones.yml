@@ -1,0 +1,571 @@
+display_name: GPS_MG_LandingZones
+description: The policy initiative (set) for the LandingZones Management Group
+enabled: true
+
+version: 1.0.0
+
+flags:
+    add_log_analytics_contributor: true # This will add Log Analytics Contributor to the default LAW for the UAMI, required by policies that points to the LAW
+
+assignments:
+    GPA_MG_LandingZones:
+        enabled: true
+        scope_id: /providers/Microsoft.Management/managementGroups/10a6034f-3b71-4b96-834c-8b4fb4c7703c
+        description: Policy assignment for LandingZones MG
+
+policies:
+    # -----------------------------------------------------
+    # Diagnostic Settings
+    # -----------------------------------------------------
+    diagnostics_sql_databases_to_law:
+        # Requested By: IT Architecture
+        # Author: Heinz Ramos <heinz.ramos@guggenheimpartners.com>
+        # Added on: 07/05/2023
+        enabled: true
+
+        json_file: "Diagnostics/GPN_Configure Diagnostic Settings for SQL Databases to Log Analytics Workspace.json"
+        non_compliance_message: "SQL Server Databases must have diagnostic settings configured to the Log analytics workspace"
+
+        parameter_values:
+            prd:
+                effect: DeployIfNotExists
+            tst:
+                effect: Audit
+
+    # -----------------------------------------------------
+    # SQL
+    # -----------------------------------------------------
+    sql_enable_server_auditing_to_law:
+        # Requested By: IT Architecture
+        # Author: Heinz Ramos <heinz.ramos@guggenheimpartners.com>
+        # Added on: 07/05/2023
+        # Notes: The default ActionGroups have BATCH_COMPLETED_GROUP ommitted due to large amount of data sent to the Log Analytics Workspaces (Ingress Data GBs/day)
+        enabled: true
+
+        json_file: "SQL/GPN_Enable SQL Server Auditing To Log Analytics Workspace.json"
+        non_compliance_message: "SQL Server Auditing must be configured to the Log analytics workspace"
+
+        parameter_values:
+            prd:
+                effect: DeployIfNotExists
+            tst:
+                effect: Audit
+
+    sql_enable_server_vulnerability_assessment:
+        # Requested By: IT Architecture
+        # Author: Heinz Ramos <heinz.ramos@guggenheimpartners.com>
+        # Added on: 07/05/2023
+        enabled: true
+
+        json_file: "SQL/GPN_Enable SQL Server Vulnerability Assessment.json"
+        non_compliance_message: "SQL Server Vulnerability Assessment must be enabled"
+
+        parameter_values:
+            prd:
+                effect: DeployIfNotExists
+            tst:
+                effect: Audit
+    # -----------------------------------------------------
+    # ACR Diagnostic Settings
+    # -----------------------------------------------------
+    diagnostics_azure_container_registries_to_law:
+        # Requested By: IT Architecture
+        # Author: David Sloyer <david.sloyer@guggenheimpartners.com>
+        # Added on: 10/13/2023
+        enabled: true
+
+        json_file: "Diagnostics/GPN_Configure Diagnostic Settings for ACR to Log Analytics Workspace.json"
+        non_compliance_message: "Azure Container Registries must have diagnostic settings configured to the Log analytics workspace"
+
+        parameter_values:
+            prd:
+                effect: DeployIfNotExists
+            tst:
+                effect: Audit
+
+    # -----------------------------------------------------
+    # Storage
+    # -----------------------------------------------------
+    #storage_tls12_enforce:
+    #    # Requested By:
+    #    # Author: Yemi Olakunori <yemi.olakunori@guggenheimpartners.com>
+    #    # Added on: 10/06/2023
+    #    enabled: true
+    #    json_file: "Storage/GPN_Enforce Storage Account Min TLS1_2.json"
+    #    non_compliance_message: "Storage account minimum TLS version must be set to version 1.2"
+
+    #    parameter_values:
+    #        prd:
+    #            effect: Audit
+    #        tst:
+    #            effect: Audit
+
+    diagnostics_azure_storage_accounts_to_law:
+        # Requested By: IT Architecture
+        # Author: David Sloyer <david.sloyer@guggenheimpartners.com>
+        # Added on: 10/31/2023
+        enabled: true
+
+        json_file: "Diagnostics/GPN_Configure Diagnostic Settings for Storage Accounts to Log Analytics Workspace.json"
+        non_compliance_message: "Azure Storage Accounts must have diagnostic settings configured to the Log analytics workspace"
+        re_evaluate_compliance: true
+        parameter_values:
+            prd:
+                effect: DeployIfNotExists
+            tst:
+                effect: Audit
+    # -----------------------------------------------------
+    # SQL Elastic Pool Diagnostic Settings
+    # -----------------------------------------------------
+    diagnostics_sql_elastic_pools_to_law:
+        # Requested By: IT Architecture
+        # Author: David Sloyer <david.sloyer@guggenheimpartners.com>
+        # Added on: 11/07/2023
+        enabled: true
+
+        json_file: "Diagnostics/GPN_Configure Diagnostic Settings for SQL Elastic Pools to Log Analytics Workspace.json"
+        non_compliance_message: "SQL Elastic Pools must have diagnostic settings configured to the Log analytics workspace"
+
+        parameter_values:
+            prd:
+                effect: DeployIfNotExists
+            tst:
+                effect: Audit
+    # -----------------------------------------------------
+    # Azure Data Factory (ADF) Diagnostic Settings
+    # -----------------------------------------------------
+    diagnostics_azure_data_factories_to_law:
+        # Requested By: IT Architecture
+        # Author: David Sloyer <david.sloyer@guggenheimpartners.com>
+        # Added on: 11/24/2023
+        enabled: true
+
+        json_file: "Diagnostics/GPN_Configure Diagnostic Settings for ADF to Log Analytics Workspace.json"
+        non_compliance_message: "Azure Data Factories must have diagnostic settings configured to the Log analytics workspace"
+
+        parameter_values:
+            prd:
+                effect: DeployIfNotExists
+            tst:
+                effect: AuditIfNotExists
+    # -----------------------------------------------------
+    # Azure Function App Diagnostic Settings
+    # -----------------------------------------------------
+    diagnostics_azure_function_apps_to_law:
+        # Requested By: IT Architecture
+        # Author: David Sloyer <david.sloyer@guggenheimpartners.com>
+        # Added on: 11/24/2023
+        enabled: true
+
+        json_file: "Diagnostics/GPN_Configure Diagnostic Settings for Function Apps to Log Analytics Workspace.json"
+        non_compliance_message: "Azure Function Apps must have diagnostic settings configured to the Log analytics workspace"
+
+        parameter_values:
+            prd:
+                effect: DeployIfNotExists
+            tst:
+                effect: AuditIfNotExists
+    # -----------------------------------------------------
+    # Azure Synapse Workspace Diagnostic Settings
+    # -----------------------------------------------------
+    diagnostics_synapse_workspace_to_law:
+        # Requested By: IT Architecture
+        # Author: David Sloyer <david.sloyer@guggenheimpartners.com>
+        # Added on: 12/12/2023
+        enabled: true
+
+        json_file: "Diagnostics/GPN_Configure Diagnostic Settings for Synapse Workspace to Log Analytics Workspace.json"
+        non_compliance_message: "Azure Synapse Workspaces must have diagnostic settings configured to the Log analytics workspace"
+
+        parameter_values:
+            prd:
+                effect: DeployIfNotExists
+            tst:
+                effect: AuditIfNotExists
+    # -----------------------------------------------------
+    # Azure Spark Pool Diagnostic Settings
+    # -----------------------------------------------------
+    diagnostics_spark_pool_to_law:
+        # Requested By: IT Architecture
+        # Author: David Sloyer <david.sloyer@guggenheimpartners.com>
+        # Added on: 12/12/2023
+        enabled: true
+
+        json_file: "Diagnostics/GPN_Configure Diagnostic Settings for Spark Pools to Log Analytics Workspace.json"
+        non_compliance_message: "Azure Synapse Workspaces must have diagnostic settings configured to the Log analytics workspace"
+
+        parameter_values:
+            prd:
+                effect: DeployIfNotExists
+            tst:
+                effect: AuditIfNotExists
+    # -----------------------------------------------------
+    # Azure Load Balancer Diagnostic Settings
+    # -----------------------------------------------------
+    diagnostics_load_balancer_to_law:
+        # Requested By: IT Architecture
+        # Author: David Sloyer <david.sloyer@guggenheimpartners.com>
+        # Added on: 12/23/2023
+        enabled: true
+
+        json_file: "Diagnostics/GPN_Configure Diagnostic Settings for Load Balancer to Log Analytics Workspace.json"
+        non_compliance_message: "Azure Load Balancers must have diagnostic settings configured to the Log analytics workspace"
+
+        parameter_values:
+            prd:
+                effect: DeployIfNotExists
+            tst:
+                effect: AuditIfNotExists
+    # -----------------------------------------------------
+    # Azure Network Interfaces Diagnostic Settings
+    # -----------------------------------------------------
+    diagnostics_network_interfaces_to_law:
+        # Requested By: IT Architecture
+        # Author: David Sloyer <david.sloyer@guggenheimpartners.com>
+        # Added on: 12/23/2023
+        enabled: true
+
+        json_file: "Diagnostics/GPN_Configure Diagnostic Settings for Network Interfaces to Log Analytics Workspace.json"
+        non_compliance_message: "Azure Network Interfaces must have diagnostic settings configured to the Log analytics workspace"
+
+        parameter_values:
+            prd:
+                effect: DeployIfNotExists
+            tst:
+                effect: AuditIfNotExists
+    # -----------------------------------------------------
+    # Azure Kubernetes (AKS) Diagnostic Settings
+    # -----------------------------------------------------
+    diagnostics_aks_to_law:
+        # Requested By: IT Architecture
+        # Author: David Sloyer <david.sloyer@guggenheimpartners.com>
+        # Added on: 12/23/2023
+        enabled: true
+
+        json_file: "Diagnostics/GPN_Configure Diagnostic Settings for AKS to Log Analytics Workspace.json"
+        non_compliance_message: "Azure kubernetes clusters must have diagnostic settings configured to the Log analytics workspace"
+
+        parameter_values:
+            prd:
+                effect: DeployIfNotExists
+            tst:
+                effect: AuditIfNotExists
+    # -----------------------------------------------------
+    # Azure Virtual Machine Diagnostic Settings
+    # -----------------------------------------------------
+    diagnostics_virtual_machines_to_law:
+        # Requested By: IT Architecture
+        # Author: David Sloyer <david.sloyer@guggenheimpartners.com>
+        # Added on: 12/23/2023
+        enabled: true
+
+        json_file: "Diagnostics/GPN_Configure Diagnostic Settings for Virtual Machines to Log Analytics Workspace.json"
+        non_compliance_message: "Azure Virtual Machines must have diagnostic settings configured to the Log analytics workspace"
+
+        parameter_values:
+            prd:
+                effect: DeployIfNotExists
+            tst:
+                effect: AuditIfNotExists
+    # -----------------------------------------------------
+    # Azure VMSS Diagnostic Settings
+    # -----------------------------------------------------
+    diagnostics_virtual_machine_scale_sets_to_law:
+        # Requested By: IT Architecture
+        # Author: David Sloyer <david.sloyer@guggenheimpartners.com>
+        # Added on: 12/23/2023
+        enabled: true
+
+        json_file: "Diagnostics/GPN_Configure Diagnostic Settings for VMSS to Log Analytics Workspace.json"
+        non_compliance_message: "Azure VMSS must have diagnostic settings configured to the Log analytics workspace"
+
+        parameter_values:
+            prd:
+                effect: DeployIfNotExists
+            tst:
+                effect: AuditIfNotExists
+
+    # -----------------------------------------------------
+    # Azure App Service Diagnostic Settings
+    # -----------------------------------------------------
+    diagnostics_app_service_to_law:
+        # Requested By: IT Architecture
+        # Author: David Sloyer <david.sloyer@guggenheimpartners.com>
+        # Added on: 02/28/2024
+        enabled: true
+
+        json_file: "Diagnostics/GPN_Configure Diagnostic Settings for App Service to Log Analytics Workspace.json"
+        non_compliance_message: "Azure App Service must have diagnostic settings configured to the Log analytics workspace"
+
+        parameter_values:
+            prd:
+                effect: DeployIfNotExists
+            tst:
+                effect: AuditIfNotExists
+    # -----------------------------------------------------
+    # Azure App Service Plan Diagnostic Settings
+    # -----------------------------------------------------
+    diagnostics_app_service_plan_to_law:
+        # Requested By: IT Architecture
+        # Author: David Sloyer <david.sloyer@guggenheimpartners.com>
+        # Added on: 02/28/2024
+        enabled: true
+
+        json_file: "Diagnostics/GPN_Configure Diagnostic Settings for App Service Plan to Log Analytics Workspace.json"
+        non_compliance_message: "Azure App Service Plan must have diagnostic settings configured to the Log analytics workspace"
+
+        parameter_values:
+            prd:
+                effect: DeployIfNotExists
+            tst:
+                effect: AuditIfNotExists
+    # -----------------------------------------------------
+    # Azure App Service App Slot Diagnostic Settings
+    # -----------------------------------------------------
+    diagnostics_app_service_app_slot_to_law:
+        # Requested By: IT Architecture
+        # Author: David Sloyer <david.sloyer@guggenheimpartners.com>
+        # Added on: 02/28/2024
+        enabled: true
+
+        json_file: "Diagnostics/GPN_Configure Diagnostic Settings for App Service App Slots to Log Analytics Workspace.json"
+        non_compliance_message: "Azure App Service App Slot must have diagnostic settings configured to the Log analytics workspace"
+
+        parameter_values:
+            prd:
+                effect: AuditIfNotExists
+            tst:
+                effect: AuditIfNotExists
+    # -----------------------------------------------------
+    # Azure App Insights Diagnostic Settings
+    # -----------------------------------------------------
+    diagnostics_app_insights_to_law:
+        # Requested By: IT Architecture
+        # Author: David Sloyer <david.sloyer@guggenheimpartners.com>
+        # Added on: 02/28/2024
+        enabled: true
+
+        json_file: "Diagnostics/GPN_Configure Diagnostic Settings for App Insights to Log Analytics Workspace.json"
+        non_compliance_message: "Azure App Insights must have diagnostic settings configured to the Log analytics workspace"
+
+        parameter_values:
+            prd:
+                effect: DeployIfNotExists
+            tst:
+                effect: AuditIfNotExists
+    # -----------------------------------------------------
+    # Azure Public IP Diagnostic Settings
+    # -----------------------------------------------------
+    diagnostics_public_ip_to_law:
+        # Requested By: IT Architecture
+        # Author: David Sloyer <david.sloyer@guggenheimpartners.com>
+        # Added on: 02/28/2024
+        enabled: true
+
+        json_file: "Diagnostics/GPN_Configure Diagnostic Settings for Public IP to Log Analytics Workspace.json"
+        non_compliance_message: "Azure Public IPs must have diagnostic settings configured to the Log analytics workspace"
+
+        parameter_values:
+            prd:
+                effect: DeployIfNotExists
+            tst:
+                effect: AuditIfNotExists
+    # -----------------------------------------------------
+    # Azure Event Grid System Topic Diagnostic Settings
+    # -----------------------------------------------------
+    diagnostics_event_grid_system_topic_to_law:
+        # Requested By: IT Architecture
+        # Author: David Sloyer <david.sloyer@guggenheimpartners.com>
+        # Added on: 03/07/2024
+        enabled: true
+
+        json_file: "Diagnostics/GPN_Configure Diagnostic Settings for Event Grid System Topic to Log Analytics Workspace.json"
+        non_compliance_message: "Azure Event Grid System Topics must have diagnostic settings configured to the Log analytics workspace"
+
+        parameter_values:
+            prd:
+                effect: DeployIfNotExists
+            tst:
+                effect: AuditIfNotExists
+    # -----------------------------------------------------
+    # Azure Event Hub Diagnostic Settings
+    # -----------------------------------------------------
+    diagnostics_event_hub_to_law:
+        # Requested By: IT Architecture
+        # Author: David Sloyer <david.sloyer@guggenheimpartners.com>
+        # Added on: 03/07/2024
+        enabled: true
+
+        json_file: "Diagnostics/GPN_Configure Diagnotic Settings for Event Hub to Log Analytics Workspace.json"
+        non_compliance_message: "Azure Event Hubs must have diagnostic settings configured to the Log analytics workspace"
+
+        parameter_values:
+            prd:
+                effect: DeployIfNotExists
+            tst:
+                effect: AuditIfNotExists
+    
+    # -----------------------------------------------------
+    # Azure Virtual Network Diagnostic Settings
+    # -----------------------------------------------------
+    diagnostics_vnet_to_law:
+        # Requested By: IT Architecture
+        # Author: David Sloyer <david.sloyer@guggenheimpartners.com>
+        # Added on: 04/02/2024
+        enabled: true
+
+        json_file: "Diagnostics/GPN_Configure Diagnostic Settings for VNET to Log Analytics Workspace.json"
+        non_compliance_message: "Azure Virtual Networks must have diagnostic settings configured to the Log analytics workspace"
+
+        parameter_values:
+            prd:
+                effect: DeployIfNotExists
+            tst:
+                effect: AuditIfNotExists
+    # -----------------------------------------------------
+    # Azure Network Security Group Diagnostic Settings
+    # -----------------------------------------------------
+    diagnostics_nsg_to_law:
+        # Requested By: IT Architecture
+        # Author: David Sloyer <david.sloyer@guggenheimpartners.com>
+        # Added on: 04/02/2024
+        enabled: true
+
+        json_file: "Diagnostics/GPN_Configure Diagnostic Settings for NSG to Log Analytics Workspace.json"
+        non_compliance_message: "Azure Virtual Networks must have diagnostic settings configured to the Log analytics workspace"
+
+        parameter_values:
+            prd:
+                effect: DeployIfNotExists
+            tst:
+                effect: AuditIfNotExists
+
+     
+    # -----------------------------------------------------
+    # Azure East US 2 Key Vault Diagnostic Settings To Event Hub
+    # -----------------------------------------------------
+    diagnostics_keyvault_eus2_to_eventhub:
+        # Requested By: Security Operation
+        # Author: Yemi Olakunori <yemi.olakunori@guggenheimpartners.com>
+        # Added on: 04/19/2024
+        enabled: true
+
+        json_file: "Diagnostics/GPN_Configure Diagnostic Settings for Key vault to Event Hub East US2.json"
+        non_compliance_message: "Azure Key Vault must have diagnostic settings logs streamed to regional event hub"
+
+        parameter_values:
+            prd:
+                effect: DeployIfNotExists
+            tst:
+                effect: AuditIfNotExists
+
+    # -----------------------------------------------------
+    # Azure Central US Key Vault Diagnostic Settings To Event Hub
+    # -----------------------------------------------------
+    diagnostics_keyvault_cus_to_eventhub:
+        # Requested By: Security Operation
+        # Author: Yemi Olakunori <yemi.olakunori@guggenheimpartners.com>
+        # Added on: 04/19/2024
+        enabled: true
+
+        json_file: "Diagnostics/GPN_Configure Diagnostic Settings for Key vault to Event Hub Central US.json"
+        non_compliance_message: "Azure Key Vault must have diagnostic settings logs streamed to regional event hub"
+
+        parameter_values:
+            prd:
+                effect: DeployIfNotExists
+            tst:
+                effect: AuditIfNotExists
+
+    # -----------------------------------------------------
+    # Azure East US2 Storage Accounts Diagnostic Settings To Event Hub
+    # -----------------------------------------------------
+    diagnostics_storageaccount_eus2_to_eventhub:
+        # Requested By: Security Operation
+        # Author: Yemi Olakunori <yemi.olakunori@guggenheimpartners.com>
+        # Added on: 05/02/2024
+        enabled: true
+
+        json_file: "Diagnostics/GPN_Configure Diagnostic Settings for Storage Accounts to Event Hub EUS2.json"
+        non_compliance_message: "Azure storage account must have diagnostic settings logs streamed to regional event hub"
+
+        parameter_values:
+            prd:
+                effect: DeployIfNotExists
+            tst:
+                effect: AuditIfNotExists
+
+    # -----------------------------------------------------
+    # Azure Central US Storage Accounts Diagnostic Settings To Event Hub
+    # -----------------------------------------------------
+    diagnostics_storageaccount_cus_to_eventhub:
+        # Requested By: Security Operation
+        # Author: Yemi Olakunori <yemi.olakunori@guggenheimpartners.com>
+        # Added on: 05/02/2024
+        enabled: true
+
+        json_file: "Diagnostics/GPN_Configure Diagnostic Settings for Storage Accounts to Event Hub CUS.json"
+        non_compliance_message: "Azure storage account must have diagnostic settings logs streamed to regional event hub"
+
+        parameter_values:
+            prd:
+                effect: DeployIfNotExists
+            tst:
+                effect: AuditIfNotExists
+
+
+    # -----------------------------------------------------
+    # Azure Central US Container Registry Diagnostic Settings To Event Hub
+    # -----------------------------------------------------
+    diagnostics_containerregistry_cus_to_eventhub:
+        # Requested By: Security Operation
+        # Author: Yemi Olakunori <yemi.olakunori@guggenheimpartners.com>
+        # Added on: 05/14/2024
+        enabled: true
+
+        json_file: "Diagnostics/GPN_Configure Diagnostic Settings for ACR to Event Hub CUS.json"
+        non_compliance_message: "Azure container registry must have diagnostic settings logs streamed to regional event hub"
+
+        parameter_values:
+            prd:
+                effect: DeployIfNotExists
+            tst:
+                effect: AuditIfNotExists
+
+    # -----------------------------------------------------
+    # Azure East US2 Container Registry Diagnostic Settings To Event Hub
+    # -----------------------------------------------------
+    diagnostics_containerregistry_eus2_to_eventhub:
+        # Requested By: Security Operation
+        # Author: Yemi Olakunori <yemi.olakunori@guggenheimpartners.com>
+        # Added on: 05/14/2024
+        enabled: true
+
+        json_file: "Diagnostics/GPN_Configure Diagnostic Settings for ACR to Event Hub EUS2.json"
+        non_compliance_message: "Azure container registry must have diagnostic settings logs streamed to regional event hub"
+
+        parameter_values:
+            prd:
+                effect: DeployIfNotExists
+            tst:
+                effect: AuditIfNotExists
+
+    # -----------------------------------------------------
+    # Azure Defender for Cloud Continuous Export To EUS2 Event Hub
+    # -----------------------------------------------------
+    diagnostics_defender_for_cloud_eus2_to_eventhub:
+        # Requested By: Security Operation
+        # Author: Yemi Olakunori <yemi.olakunori@guggenheimpartners.com>
+        # Added on: 06/13/2024
+        enabled: true
+
+        json_file: "Diagnostics/GPN_Configure Defender Continuous Export to EUS2 Event Hub.json"
+        non_compliance_message: "Azure susbcriptions must have continuous export configured EUS2 event hub"
+
+        parameter_values:
+            prd:
+                effect: DeployIfNotExists
+            tst:
+                effect: AuditIfNotExists
+
+   

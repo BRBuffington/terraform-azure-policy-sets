@@ -1,0 +1,175 @@
+{
+    "properties": {
+      "displayName": "GPN_Configure Diagnostic Settings for Key vault to Event Hub EUS2",
+      "policyType": "Custom",
+      "mode": "Indexed",
+      "description": "This policy automatically deploys diagnostic settings for Azure Key Vault in East US 2 to a regional Event Hub.",
+      "version": "1.0.0",
+      "metadata": {
+        "category": "Monitoring",
+        "source": "https://github.com/Azure/azure-policy/blob/master/samples/Monitoring/apply-diagnostic-setting-keyvault-eventhub/azurepolicy.json",
+        "alzCloudEnvironments": [
+          "AzureCloud"
+        ]
+      },
+      "parameters": {
+        "effect": {
+          "type": "String",
+          "metadata": {
+            "displayName": "Effect",
+            "description": "Enable or disable the execution of the policy"
+          },
+          "allowedValues": [
+            "DeployIfNotExists",
+            "AuditIfNotExists",
+            "Disabled"
+          ],
+          "defaultValue": "AuditIfNotExists"
+        },
+        "eventHubName": {
+          "type": "String",
+          "metadata": {
+            "displayName": "EventHub Name",
+            "description": "The event hub for Azure Diagnostics"
+          },
+          "defaultValue": "evh-splunkint-prd-eus2"
+        },
+        "eventHubRuleID": {
+          "type": "String",
+          "metadata": {
+            "displayName": "EventHubRuleID",
+            "description": "The event hub RuleID for Azure Diagnostics",
+            "strongType": "Microsoft.EventHub/Namespaces/AuthorizationRules",
+            "assignPermissions": true
+          },
+          "defaultValue": "/subscriptions/d952b48a-3183-48cf-8a23-8c6f7f5a302f/resourceGroups/rg-evhns-prd-eus2/providers/Microsoft.EventHub/namespaces/evhns-splunkint-prd-eus2/authorizationrules/RootManageSharedAccessKey"
+        },
+        "logsEnabled": {
+          "type": "String",
+          "metadata": {
+            "displayName": "Enable Logs",
+            "description": "Enable Logs - True or False"
+          },
+          "allowedValues": [
+            "True",
+            "False"
+          ],
+          "defaultValue": "True"
+        },
+        "diagnosticsSettingNameToUse": {
+          "type": "String",
+          "metadata": {
+            "displayName": "Diagnostic Setting Name",
+            "description": "Diagnostic Setting Name"
+          },
+          "defaultValue": "SetByPolicy-GPNConfigureDiagnosticSettingsforKeyVaultoEventHub"
+        }
+      },
+      "policyRule": {
+        "if": {
+          "allOf": [
+            {
+              "field": "type",
+              "equals": "Microsoft.KeyVault/vaults"
+            },
+            {
+              "field": "location",
+              "equals": "eastus2"
+            }
+          ]
+        },
+        "then": {
+          "effect": "[parameters('effect')]",
+          "details": {
+            "type": "Microsoft.Insights/diagnosticSettings",
+            "existenceCondition": {
+              "allOf": [
+                {
+                  "field": "Microsoft.Insights/diagnosticSettings/logs.enabled",
+                  "equals": "[parameters('logsEnabled')]"
+                },
+                {
+                  "field": "Microsoft.Insights/diagnosticSettings/eventHubName",
+                  "equals": "[parameters('eventHubName')]"
+                }
+              ]
+            },
+            "roleDefinitionIds": [
+              "/providers/Microsoft.Authorization/roleDefinitions/b24988ac-6180-42a0-ab88-20f7382dd24c"
+            ],
+            "deployment": {
+              "properties": {
+                "mode": "incremental",
+                "template": {
+                  "$schema": "http://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+                  "contentVersion": "1.0.0.0",
+                  "parameters": {
+                    "vaultName": {
+                      "type": "string"
+                    },
+                    "location": {
+                      "type": "string"
+                    },
+                    "eventHubName": {
+                      "type": "string"
+                    },
+                    "eventHubRuleId": {
+                      "type": "string"
+                    },
+                    "logsEnabled": {
+                      "type": "string"
+                    },
+                    "diagnosticsSettingNameToUse": {
+                      "type": "string"
+                    }
+                  },
+                  "variables": {},
+                  "resources": [
+                    {
+                      "type": "Microsoft.KeyVault/vaults/providers/diagnosticSettings",
+                      "apiVersion": "2017-05-01-preview",
+                      "name": "[concat(parameters('vaultName'), '/', 'Microsoft.Insights/', parameters('diagnosticsSettingNameToUse'))]",
+                      "location": "[parameters('location')]",
+                      "dependsOn": [],
+                      "properties": {
+                        "eventHubName": "[parameters('eventHubName')]",
+                        "eventHubAuthorizationRuleId": "[parameters('eventHubRuleId')]",
+                        "metrics": [],
+                        "logs": [
+                          {
+                            "category": "AuditEvent",
+                            "enabled": "[parameters('logsEnabled')]"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "outputs": {}
+                },
+                "parameters": {
+                  "eventHubName": {
+                    "value": "[parameters('eventHubName')]"
+                  },
+                  "location": {
+                    "value": "[field('location')]"
+                  },
+                  "vaultName": {
+                    "value": "[field('name')]"
+                  },
+                  "eventHubRuleId": {
+                    "value": "[parameters('eventHubRuleId')]"
+                  },
+                  "logsEnabled": {
+                    "value": "[parameters('logsEnabled')]"
+                  },
+                  "diagnosticsSettingNameToUse": {
+                    "value": "[parameters('diagnosticsSettingNameToUse')]"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }

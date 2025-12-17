@@ -1,0 +1,24 @@
+tag_groups:
+  - name: Guggenheim Tags
+    tags:
+      - name: EnvironmentType
+        value:
+          default: #{env_alias} #DO NOT CHANGE
+      - name: DeploymentMethod
+        value:
+          default: Terraform
+      - name: Lifecycle
+        value:
+          default: Project #Project/Runmode
+      - name: BusinessOwner
+        value:
+          default: Shared Services - IT
+      - name: Product
+        value:
+          default: Shared Infrastructure
+      - name: PrimaryITOwnerGroup
+        value:
+          default: ITCloudEngineering@guggenheimpartners.com
+      - name: TechnicalITOwnerGroup
+        value:
+          default: ITCloudEngineering@guggenheimpartners.com

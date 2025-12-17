@@ -1,0 +1,68 @@
+display_name: GPS_RG_SB_Testing
+description: Testing
+enabled: false
+
+version: 1.0.0
+
+flags:
+    add_log_analytics_contributor: true # This will add Log Analytics Contributor to the default LAW for the UAMI, required by policies that points to the LAW
+
+assignments:
+    GPA_RG_SB_Testing:
+        enabled: true
+        scope_id: /subscriptions/3fe99366-8acb-4706-bc93-f7fab6d3e1f2/resourceGroups/rg-policytesting-sb
+        description: Testing
+
+policies:
+    # -----------------------------------------------------
+    # Diagnostic Settings
+    # -----------------------------------------------------
+    diagnostics_sql_databases_to_law:
+        # Requested By: IT Architecture
+        # Author: Heinz Ramos <heinz.ramos@guggenheimpartners.com>
+        # Added on: 07/05/2023
+        enabled: true
+
+        json_file: "Diagnostics/GPN_Configure Diagnostic Settings for SQL Databases to Log Analytics Workspace.json"
+        non_compliance_message: "SQL Server Databases must have diagnostic settings configured to the Log analytics workspace"
+
+        parameter_values:
+            prd:
+                effect: DeployIfNotExists
+            tst:
+                effect: DeployIfNotExists
+
+
+    # -----------------------------------------------------
+    # SQL
+    # -----------------------------------------------------
+    sql_enable_server_auditing_to_law:
+        # Requested By: IT Architecture
+        # Author: Heinz Ramos <heinz.ramos@guggenheimpartners.com>
+        # Added on: 07/05/2023
+        # Notes: The default ActionGroups have BATCH_COMPLETED_GROUP ommitted due to large amount of data sent to the Log Analytics Workspaces (Ingress Data GBs/day)
+        enabled: true
+
+        json_file: "SQL/GPN_Enable SQL Server Auditing To Log Analytics Workspace.json"
+        non_compliance_message: "SQL Server Auditing must be configured to the Log analytics workspace"
+
+        parameter_values:
+            prd:
+                effect: DeployIfNotExists
+            tst:
+                effect: DeployIfNotExists
+
+    sql_enable_server_vulnerability_assessment:
+        # Requested By: IT Architecture
+        # Author: Heinz Ramos <heinz.ramos@guggenheimpartners.com>
+        # Added on: 07/05/2023
+        enabled: true
+
+        json_file: "SQL/GPN_Enable SQL Server Vulnerability Assessment.json"
+        non_compliance_message: "SQL Server Vulnerability Assessment must be enabled"
+
+        parameter_values:
+            prd:
+                effect: DeployIfNotExists
+            tst:
+                effect: DeployIfNotExists
