@@ -25,7 +25,7 @@ variable "policy_set_description" {
 variable "policy_set_category" {
   type        = string
   description = "The category of the policy_set"
-  default     = "GuggenheimPolicy"
+  default     = "Custom"
 }
 
 variable "policy_set_version" {

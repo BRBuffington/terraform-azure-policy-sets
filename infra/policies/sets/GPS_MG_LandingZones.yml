@@ -10,7 +10,7 @@ flags:
 assignments:
     GPA_MG_LandingZones:
         enabled: true
-        scope_id: /providers/Microsoft.Management/managementGroups/10a6034f-3b71-4b96-834c-8b4fb4c7703c
+        scope_id: /providers/Microsoft.Management/managementGroups/00000000-0000-0000-0000-000000000000
         description: Policy assignment for LandingZones MG
 
 policies:
@@ -19,7 +19,7 @@ policies:
     # -----------------------------------------------------
     diagnostics_sql_databases_to_law:
         # Requested By: IT Architecture
-        # Author: Heinz Ramos <heinz.ramos@guggenheimpartners.com>
+        # Author: Heinz Ramos <heinz.ramos@example.com>
         # Added on: 07/05/2023
         enabled: true
 
@@ -37,7 +37,7 @@ policies:
     # -----------------------------------------------------
     sql_enable_server_auditing_to_law:
         # Requested By: IT Architecture
-        # Author: Heinz Ramos <heinz.ramos@guggenheimpartners.com>
+        # Author: Heinz Ramos <heinz.ramos@example.com>
         # Added on: 07/05/2023
         # Notes: The default ActionGroups have BATCH_COMPLETED_GROUP ommitted due to large amount of data sent to the Log Analytics Workspaces (Ingress Data GBs/day)
         enabled: true
@@ -53,7 +53,7 @@ policies:
 
     sql_enable_server_vulnerability_assessment:
         # Requested By: IT Architecture
-        # Author: Heinz Ramos <heinz.ramos@guggenheimpartners.com>
+        # Author: Heinz Ramos <heinz.ramos@example.com>
         # Added on: 07/05/2023
         enabled: true
 
@@ -70,7 +70,7 @@ policies:
     # -----------------------------------------------------
     diagnostics_azure_container_registries_to_law:
         # Requested By: IT Architecture
-        # Author: David Sloyer <david.sloyer@guggenheimpartners.com>
+        # Author: David Sloyer <david.sloyer@example.com>
         # Added on: 10/13/2023
         enabled: true
 
@@ -88,7 +88,7 @@ policies:
     # -----------------------------------------------------
     #storage_tls12_enforce:
     #    # Requested By:
-    #    # Author: Yemi Olakunori <yemi.olakunori@guggenheimpartners.com>
+    #    # Author: Yemi Olakunori <yemi.olakunori@example.com>
     #    # Added on: 10/06/2023
     #    enabled: true
     #    json_file: "Storage/GPN_Enforce Storage Account Min TLS1_2.json"
@@ -102,7 +102,7 @@ policies:
 
     diagnostics_azure_storage_accounts_to_law:
         # Requested By: IT Architecture
-        # Author: David Sloyer <david.sloyer@guggenheimpartners.com>
+        # Author: David Sloyer <david.sloyer@example.com>
         # Added on: 10/31/2023
         enabled: true
 
@@ -119,7 +119,7 @@ policies:
     # -----------------------------------------------------
     diagnostics_sql_elastic_pools_to_law:
         # Requested By: IT Architecture
-        # Author: David Sloyer <david.sloyer@guggenheimpartners.com>
+        # Author: David Sloyer <david.sloyer@example.com>
         # Added on: 11/07/2023
         enabled: true
 
@@ -136,7 +136,7 @@ policies:
     # -----------------------------------------------------
     diagnostics_azure_data_factories_to_law:
         # Requested By: IT Architecture
-        # Author: David Sloyer <david.sloyer@guggenheimpartners.com>
+        # Author: David Sloyer <david.sloyer@example.com>
         # Added on: 11/24/2023
         enabled: true
 
@@ -153,7 +153,7 @@ policies:
     # -----------------------------------------------------
     diagnostics_azure_function_apps_to_law:
         # Requested By: IT Architecture
-        # Author: David Sloyer <david.sloyer@guggenheimpartners.com>
+        # Author: David Sloyer <david.sloyer@example.com>
         # Added on: 11/24/2023
         enabled: true
 
@@ -170,7 +170,7 @@ policies:
     # -----------------------------------------------------
     diagnostics_synapse_workspace_to_law:
         # Requested By: IT Architecture
-        # Author: David Sloyer <david.sloyer@guggenheimpartners.com>
+        # Author: David Sloyer <david.sloyer@example.com>
         # Added on: 12/12/2023
         enabled: true
 
@@ -187,7 +187,7 @@ policies:
     # -----------------------------------------------------
     diagnostics_spark_pool_to_law:
         # Requested By: IT Architecture
-        # Author: David Sloyer <david.sloyer@guggenheimpartners.com>
+        # Author: David Sloyer <david.sloyer@example.com>
         # Added on: 12/12/2023
         enabled: true
 
@@ -204,7 +204,7 @@ policies:
     # -----------------------------------------------------
     diagnostics_load_balancer_to_law:
         # Requested By: IT Architecture
-        # Author: David Sloyer <david.sloyer@guggenheimpartners.com>
+        # Author: David Sloyer <david.sloyer@example.com>
         # Added on: 12/23/2023
         enabled: true
 
@@ -221,7 +221,7 @@ policies:
     # -----------------------------------------------------
     diagnostics_network_interfaces_to_law:
         # Requested By: IT Architecture
-        # Author: David Sloyer <david.sloyer@guggenheimpartners.com>
+        # Author: David Sloyer <david.sloyer@example.com>
         # Added on: 12/23/2023
         enabled: true
 
@@ -238,7 +238,7 @@ policies:
     # -----------------------------------------------------
     diagnostics_aks_to_law:
         # Requested By: IT Architecture
-        # Author: David Sloyer <david.sloyer@guggenheimpartners.com>
+        # Author: David Sloyer <david.sloyer@example.com>
         # Added on: 12/23/2023
         enabled: true
 
@@ -255,7 +255,7 @@ policies:
     # -----------------------------------------------------
     diagnostics_virtual_machines_to_law:
         # Requested By: IT Architecture
-        # Author: David Sloyer <david.sloyer@guggenheimpartners.com>
+        # Author: David Sloyer <david.sloyer@example.com>
         # Added on: 12/23/2023
         enabled: true
 
@@ -272,7 +272,7 @@ policies:
     # -----------------------------------------------------
     diagnostics_virtual_machine_scale_sets_to_law:
         # Requested By: IT Architecture
-        # Author: David Sloyer <david.sloyer@guggenheimpartners.com>
+        # Author: David Sloyer <david.sloyer@example.com>
         # Added on: 12/23/2023
         enabled: true
 
@@ -290,7 +290,7 @@ policies:
     # -----------------------------------------------------
     diagnostics_app_service_to_law:
         # Requested By: IT Architecture
-        # Author: David Sloyer <david.sloyer@guggenheimpartners.com>
+        # Author: David Sloyer <david.sloyer@example.com>
         # Added on: 02/28/2024
         enabled: true
 
@@ -307,7 +307,7 @@ policies:
     # -----------------------------------------------------
     diagnostics_app_service_plan_to_law:
         # Requested By: IT Architecture
-        # Author: David Sloyer <david.sloyer@guggenheimpartners.com>
+        # Author: David Sloyer <david.sloyer@example.com>
         # Added on: 02/28/2024
         enabled: true
 
@@ -324,7 +324,7 @@ policies:
     # -----------------------------------------------------
     diagnostics_app_service_app_slot_to_law:
         # Requested By: IT Architecture
-        # Author: David Sloyer <david.sloyer@guggenheimpartners.com>
+        # Author: David Sloyer <david.sloyer@example.com>
         # Added on: 02/28/2024
         enabled: true
 
@@ -341,7 +341,7 @@ policies:
     # -----------------------------------------------------
     diagnostics_app_insights_to_law:
         # Requested By: IT Architecture
-        # Author: David Sloyer <david.sloyer@guggenheimpartners.com>
+        # Author: David Sloyer <david.sloyer@example.com>
         # Added on: 02/28/2024
         enabled: true
 
@@ -358,7 +358,7 @@ policies:
     # -----------------------------------------------------
     diagnostics_public_ip_to_law:
         # Requested By: IT Architecture
-        # Author: David Sloyer <david.sloyer@guggenheimpartners.com>
+        # Author: David Sloyer <david.sloyer@example.com>
         # Added on: 02/28/2024
         enabled: true
 
@@ -375,7 +375,7 @@ policies:
     # -----------------------------------------------------
     diagnostics_event_grid_system_topic_to_law:
         # Requested By: IT Architecture
-        # Author: David Sloyer <david.sloyer@guggenheimpartners.com>
+        # Author: David Sloyer <david.sloyer@example.com>
         # Added on: 03/07/2024
         enabled: true
 
@@ -392,7 +392,7 @@ policies:
     # -----------------------------------------------------
     diagnostics_event_hub_to_law:
         # Requested By: IT Architecture
-        # Author: David Sloyer <david.sloyer@guggenheimpartners.com>
+        # Author: David Sloyer <david.sloyer@example.com>
         # Added on: 03/07/2024
         enabled: true
 
@@ -410,7 +410,7 @@ policies:
     # -----------------------------------------------------
     diagnostics_vnet_to_law:
         # Requested By: IT Architecture
-        # Author: David Sloyer <david.sloyer@guggenheimpartners.com>
+        # Author: David Sloyer <david.sloyer@example.com>
         # Added on: 04/02/2024
         enabled: true
 
@@ -427,7 +427,7 @@ policies:
     # -----------------------------------------------------
     diagnostics_nsg_to_law:
         # Requested By: IT Architecture
-        # Author: David Sloyer <david.sloyer@guggenheimpartners.com>
+        # Author: David Sloyer <david.sloyer@example.com>
         # Added on: 04/02/2024
         enabled: true
 
@@ -446,7 +446,7 @@ policies:
     # -----------------------------------------------------
     diagnostics_keyvault_eus2_to_eventhub:
         # Requested By: Security Operation
-        # Author: Yemi Olakunori <yemi.olakunori@guggenheimpartners.com>
+        # Author: Yemi Olakunori <yemi.olakunori@example.com>
         # Added on: 04/19/2024
         enabled: true
 
@@ -464,7 +464,7 @@ policies:
     # -----------------------------------------------------
     diagnostics_keyvault_cus_to_eventhub:
         # Requested By: Security Operation
-        # Author: Yemi Olakunori <yemi.olakunori@guggenheimpartners.com>
+        # Author: Yemi Olakunori <yemi.olakunori@example.com>
         # Added on: 04/19/2024
         enabled: true
 
@@ -482,7 +482,7 @@ policies:
     # -----------------------------------------------------
     diagnostics_storageaccount_eus2_to_eventhub:
         # Requested By: Security Operation
-        # Author: Yemi Olakunori <yemi.olakunori@guggenheimpartners.com>
+        # Author: Yemi Olakunori <yemi.olakunori@example.com>
         # Added on: 05/02/2024
         enabled: true
 
@@ -500,7 +500,7 @@ policies:
     # -----------------------------------------------------
     diagnostics_storageaccount_cus_to_eventhub:
         # Requested By: Security Operation
-        # Author: Yemi Olakunori <yemi.olakunori@guggenheimpartners.com>
+        # Author: Yemi Olakunori <yemi.olakunori@example.com>
         # Added on: 05/02/2024
         enabled: true
 
@@ -519,7 +519,7 @@ policies:
     # -----------------------------------------------------
     diagnostics_containerregistry_cus_to_eventhub:
         # Requested By: Security Operation
-        # Author: Yemi Olakunori <yemi.olakunori@guggenheimpartners.com>
+        # Author: Yemi Olakunori <yemi.olakunori@example.com>
         # Added on: 05/14/2024
         enabled: true
 
@@ -537,7 +537,7 @@ policies:
     # -----------------------------------------------------
     diagnostics_containerregistry_eus2_to_eventhub:
         # Requested By: Security Operation
-        # Author: Yemi Olakunori <yemi.olakunori@guggenheimpartners.com>
+        # Author: Yemi Olakunori <yemi.olakunori@example.com>
         # Added on: 05/14/2024
         enabled: true
 
@@ -555,7 +555,7 @@ policies:
     # -----------------------------------------------------
     diagnostics_defender_for_cloud_eus2_to_eventhub:
         # Requested By: Security Operation
-        # Author: Yemi Olakunori <yemi.olakunori@guggenheimpartners.com>
+        # Author: Yemi Olakunori <yemi.olakunori@example.com>
         # Added on: 06/13/2024
         enabled: true
 

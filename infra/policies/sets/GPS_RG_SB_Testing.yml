@@ -10,7 +10,7 @@ flags:
 assignments:
     GPA_RG_SB_Testing:
         enabled: true
-        scope_id: /subscriptions/3fe99366-8acb-4706-bc93-f7fab6d3e1f2/resourceGroups/rg-policytesting-sb
+        scope_id: /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-policytesting-sb
         description: Testing
 
 policies:
@@ -19,7 +19,7 @@ policies:
     # -----------------------------------------------------
     diagnostics_sql_databases_to_law:
         # Requested By: IT Architecture
-        # Author: Heinz Ramos <heinz.ramos@guggenheimpartners.com>
+        # Author: Heinz Ramos <heinz.ramos@example.com>
         # Added on: 07/05/2023
         enabled: true
 
@@ -38,7 +38,7 @@ policies:
     # -----------------------------------------------------
     sql_enable_server_auditing_to_law:
         # Requested By: IT Architecture
-        # Author: Heinz Ramos <heinz.ramos@guggenheimpartners.com>
+        # Author: Heinz Ramos <heinz.ramos@example.com>
         # Added on: 07/05/2023
         # Notes: The default ActionGroups have BATCH_COMPLETED_GROUP ommitted due to large amount of data sent to the Log Analytics Workspaces (Ingress Data GBs/day)
         enabled: true
@@ -54,7 +54,7 @@ policies:
 
     sql_enable_server_vulnerability_assessment:
         # Requested By: IT Architecture
-        # Author: Heinz Ramos <heinz.ramos@guggenheimpartners.com>
+        # Author: Heinz Ramos <heinz.ramos@example.com>
         # Added on: 07/05/2023
         enabled: true
 

@@ -5,7 +5,7 @@ module "policy_definitions" {
   policy_name         = random_uuid.definitions[each.key].result
   policy_category     = each.value.category
   file_path           = each.value.full_path
-  management_group_id = "/providers/Microsoft.Management/managementGroups/d5d0ef4c-8c87-491e-b1ae-1fdd58c4f3e2" # GuggenheimPartners MG
+  management_group_id = "/providers/Microsoft.Management/managementGroups/00000000-0000-0000-0000-000000000000" # TenantRoot MG
 }
 
 module "policy_sets" {
@@ -16,7 +16,7 @@ module "policy_sets" {
   policy_set_display_name = format("%s%s", each.value.display_name, var.azure_provider_default.environment_type_alias != "prd" ? "_AuditOnly" : "")
   policy_set_description  = each.value.description
   policy_set_version      = each.value.version
-  management_group_id     = "/providers/Microsoft.Management/managementGroups/d5d0ef4c-8c87-491e-b1ae-1fdd58c4f3e2" # GuggenheimPartners MG
+  management_group_id     = "/providers/Microsoft.Management/managementGroups/00000000-0000-0000-0000-000000000000" # TenantRoot MG
 
   member_definitions = [
     for definition_entry, definition_values in each.value.policies : {

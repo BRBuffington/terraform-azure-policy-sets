@@ -20,7 +20,7 @@ This module depends on populating `var.policy_category` and `var.policy_name` to
       * added 11/07/2023 to develop > will promote to main
     * GPN_Configure Diagnostic Settings for AKV to Log Analytics Workspace
       * add 11/24/2023 to develop > will promote to main
-      * 02/13/2024 - Migrating Policy Set/Assignment from Landing Zones to GuggenheimPartners management group for global remediation of AKV diagnostics
+      * 02/13/2024 - Migrating Policy Set/Assignment from Landing Zones to TenantRoot management group for global remediation of AKV diagnostics
     * GPN_Configure Diagnostic Settings for ADF to Log Analytics Workspace
       * add 11/24/2023 to develop > will promote to main
     * GPN_Configure Diagnostic Settings for Function Apps to Log Analytics Workspace
@@ -101,7 +101,7 @@ This module depends on populating `var.policy_category` and `var.policy_name` to
       * 08/28/2024 Remove this policy
   
   * MONITORING POLICY INITIATIVES
-    * Promoted to Guggenheim Partners MG 08/13/2024
+    * Promoted to TenantRoot MG 08/13/2024
     * Add Monitoring Folder
     * GPN_Configure Linux virtual machines to run Azure Monitor Agent using system-assigned managed identity.json
       * https://learn.microsoft.com/en-us/azure/azure-monitor/agents/azure-monitor-agent-extension-versions

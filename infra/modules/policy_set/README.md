@@ -1,5 +1,5 @@
 <!-- Changes>
-* 02/13/2024 - Migrating Policy Set/Assignment from Landing Zones to GuggenheimPartners management group for global remediation of AKV diagnostics
+* 02/13/2024 - Migrating Policy Set/Assignment from Landing Zones to TenantRoot management group for global remediation of AKV diagnostics
 * 03/07/2024 Event Grid System Topic and Event Hub diagnostics added to LandingZones MG
   *NOTE*** - Event Grid Custom Topic definition was added to the composition, but will not be added to the Policy Set until it is requested. 
 <!-- BEGIN_TF_DOCS -->
@@ -26,7 +26,7 @@
 | <a name="input_member_definitions"></a> [member\_definitions](#input\_member\_definitions) | Policy Defenition resource nodes that will be members of this policy\_set | `any` | n/a | yes |
 | <a name="input_merge_effects"></a> [merge\_effects](#input\_merge\_effects) | Should the module merge all member definition effects? Defauls to true | `bool` | `true` | no |
 | <a name="input_merge_parameters"></a> [merge\_parameters](#input\_merge\_parameters) | Should the module merge all member definition parameters? Defauls to true | `bool` | `true` | no |
-| <a name="input_policy_set_category"></a> [policy\_set\_category](#input\_policy\_set\_category) | The category of the policy\_set | `string` | `"GuggenheimPolicy"` | no |
+| <a name="input_policy_set_category"></a> [policy\_set\_category](#input\_policy\_set\_category) | The category of the policy\_set | `string` | `"Custom"` | no |
 | <a name="input_policy_set_description"></a> [policy\_set\_description](#input\_policy\_set\_description) | Policy policy\_set description | `string` | `""` | no |
 | <a name="input_policy_set_display_name"></a> [policy\_set\_display\_name](#input\_policy\_set\_display\_name) | Policy policy\_set display name | `string` | n/a | yes |
 | <a name="input_policy_set_metadata"></a> [policy\_set\_metadata](#input\_policy\_set\_metadata) | The metadata for the policy policy\_set. This is a JSON object representing additional metadata that should be stored with the policy policy\_set. Omitting this will default to merge var.policy\_set\_category and var.policy\_set\_version | `any` | `null` | no |

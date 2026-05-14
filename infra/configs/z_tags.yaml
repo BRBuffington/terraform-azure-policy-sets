@@ -1,5 +1,5 @@
 tag_groups:
-  - name: Guggenheim Tags
+  - name: Common Tags
     tags:
       - name: EnvironmentType
         value:
@@ -18,7 +18,7 @@ tag_groups:
           default: Shared Infrastructure
       - name: PrimaryITOwnerGroup
         value:
-          default: ITCloudEngineering@guggenheimpartners.com
+          default: cloudops@example.com
       - name: TechnicalITOwnerGroup
         value:
-          default: ITCloudEngineering@guggenheimpartners.com
+          default: cloudops@example.com

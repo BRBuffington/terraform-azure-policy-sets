@@ -1,5 +1,5 @@
 /* Terraform State Backend Configurations
- * DO NOT ADJUST WITHOUT CONSULTING CLOUD ENGINEERING TEAM <ITCloudEngineering@guggenheimpartners.com>
+ * DO NOT ADJUST WITHOUT CONSULTING CLOUD ENGINEERING TEAM <cloudops@example.com>
  */
 
 tenant_id            = "53f3dc0a-512f-4399-817d-c4a55242d086"
