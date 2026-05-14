@@ -20,7 +20,7 @@
                     "strongType": "omsWorkspace",
                     "assignPermissions": true
                 },
-                "defaultValue": "/subscriptions/d952b48a-3183-48cf-8a23-8c6f7f5a302f/resourcegroups/rg-mgmt-prd-eus02/providers/microsoft.operationalinsights/workspaces/law-default-eus02"
+                "defaultValue": "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mgmt-prd-eus02/providers/microsoft.operationalinsights/workspaces/law-default-eus02"
             },
             "effect": {
                 "type": "String",

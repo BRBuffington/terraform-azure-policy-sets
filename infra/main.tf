@@ -81,7 +81,7 @@ module "policy_assignment_exemptions" {
 resource "azurerm_role_assignment" "log_analytics" {
   for_each = { for assignments in local.policy_assignments : assignments.assignment_name => assignments if assignments.enabled && assignments.add_log_analytics_contributor }
 
-  scope                            = "/subscriptions/d952b48a-3183-48cf-8a23-8c6f7f5a302f/resourcegroups/rg-mgmt-prd-eus02/providers/microsoft.operationalinsights/workspaces/law-default-eus02"
+  scope                            = "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-mgmt-prd-eus02/providers/microsoft.operationalinsights/workspaces/law-default-eus02"
   role_definition_name             = "Log Analytics Contributor"
   principal_id                     = azurerm_user_assigned_identity.this[each.value.policy_set_name].principal_id
   skip_service_principal_aad_check = true
@@ -90,7 +90,7 @@ resource "azurerm_role_assignment" "log_analytics" {
 resource "azurerm_role_assignment" "eventhub_eus2" {
   for_each = { for assignments in local.policy_assignments : assignments.assignment_name => assignments if assignments.enabled && assignments.add_log_analytics_contributor }
 
-  scope                            = "/subscriptions/d952b48a-3183-48cf-8a23-8c6f7f5a302f/resourceGroups/rg-evhns-prd-eus2/providers/Microsoft.EventHub/namespaces/evhns-splunkint-prd-eus2"
+  scope                            = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-evhns-prd-eus2/providers/Microsoft.EventHub/namespaces/evhns-splunkint-prd-eus2"
   role_definition_name             = "Azure Event Hubs Data Sender"
   principal_id                     = azurerm_user_assigned_identity.this[each.value.policy_set_name].principal_id
   skip_service_principal_aad_check = true
@@ -99,7 +99,7 @@ resource "azurerm_role_assignment" "eventhub_eus2" {
 resource "azurerm_role_assignment" "eventhub_cus" {
   for_each = { for assignments in local.policy_assignments : assignments.assignment_name => assignments if assignments.enabled && assignments.add_log_analytics_contributor }
 
-  scope                            = "/subscriptions/d952b48a-3183-48cf-8a23-8c6f7f5a302f/resourceGroups/rg-evhns-prd-cus/providers/Microsoft.EventHub/namespaces/evhns-splunkint-prd-cus"
+  scope                            = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-evhns-prd-cus/providers/Microsoft.EventHub/namespaces/evhns-splunkint-prd-cus"
   role_definition_name             = "Azure Event Hubs Data Sender"
   principal_id                     = azurerm_user_assigned_identity.this[each.value.policy_set_name].principal_id
   skip_service_principal_aad_check = true

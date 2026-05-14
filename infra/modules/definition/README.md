@@ -108,7 +108,7 @@ This module depends on populating `var.policy_category` and `var.policy_name` to
     * GPN_Configure Windows virtual machines to run Azure Monitor Agent using system-assigned managed identity.json
     * GPN_Linux Arc-enabled machines should have Azure Monitor Agent installed.json
     * GPN_Windows Arc-enabled machines should have Azure Monitor Agent installed.json
-    * Add Assignment to IT-MGMT-TST Subscription for testing of AMA deployment
+    * Add Assignment to app-mgmt-tst Subscription for testing of AMA deployment
       * 08/07/2024 feature/addAMADeployDefinition
     * Bug fix - 08/15/2024 - extension automatic upgrade for Azure stagger release of new versions across regions to prevent global outage.  Changed extension version of AMA to 1.28.2 for Windows and 1.31.1 for Linux to have default state matching for EUS2 and CUS.  Versions deployed were not available yet in CUS.
     * Bug fix - Azure known bug, although extension lookup via get-azvmextensionimage shows results like 1.31.1 for version, only 2 decimal places are supported > bug https://github.com/hashicorp/terraform-provider-azurestack/issues/125
