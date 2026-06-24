@@ -22,3 +22,19 @@ tag_groups:
       - name: TechnicalITOwnerGroup
         value:
           default: cloudops@example.com
+      # --- Fleet provenance tags (added 2026-06-24) ---
+      # Documented here for the BRBuffington fleet tag convention. These are NOT
+      # wired into the live "Require a tag and its value" enforcement
+      # (policies/sets/GPS_MG_TenantRoot.yml) because their values are not fixed.
+      - name: DeployedByRepo
+        value:
+          # Per-stack value: the owning repo full name (e.g.
+          # BRBuffington/SS-Azure-network-BRB), set by each stack's Terraform
+          # common_tags. No single enforced value -- it varies per stack.
+          default: ""
+      # LastApplied is intentionally NOT a tag entry above: it is stamped
+      # post-apply by the reusable terraform-cd `stamp-last-applied` job
+      # (az tag update --operation Merge, value = the UTC apply date) and guarded
+      # by `ignore_changes = [tags["LastApplied"]]` in each stack. It has no fixed
+      # value and would break a value-enforcing/deny policy, so it is a convention
+      # only, not enforced here.
